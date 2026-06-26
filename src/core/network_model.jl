@@ -407,6 +407,12 @@ function _add_outage_monitored_irreducible_buses!(
     return
 end
 
+function _push_component_buses!(buses::Set{Int64}, branch::PSY.AreaInterchange)
+    # AreaInterchange is area-to-area, not bus-to-bus. It has no arc and
+    # should not pin buses for PTDF/Ybus network reductions.
+    return
+end
+
 function _push_component_buses!(buses::Set{Int64}, branch::PSY.Branch)
     arc = PSY.get_arc(branch)
     push!(buses, PSY.get_number(PSY.get_from(arc)))
